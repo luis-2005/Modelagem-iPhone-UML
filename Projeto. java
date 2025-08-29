@@ -1,0 +1,106 @@
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+// Classe principal representando o iPhone
+class iPhone {
+    private String modelo;
+    private Musica musica;
+    private Chamadas chamadas;
+    private Internet internet;
+
+    public iPhone(String modelo) {
+        this.modelo = modelo;
+        this.musica = new Musica();
+        this.chamadas = new Chamadas();
+        this.internet = new Internet();
+    }
+
+    public void exibirMenu() {
+        Scanner scanner = new Scanner(System.in);
+        int opcao;
+
+        do {
+            System.out.println("\n=== iPhone " + modelo + " ===");
+            System.out.println("1. Tocar música");
+            System.out.println("2. Fazer chamada");
+            System.out.println("3. Navegar na internet");
+            System.out.println("0. Sair");
+            System.out.print("Escolha uma opção: ");
+            opcao = scanner.nextInt();
+            scanner.nextLine(); // limpar buffer
+
+            switch (opcao) {
+                case 1:
+                    musica.tocarMusica(scanner);
+                    break;
+                case 2:
+                    chamadas.fazerChamada(scanner);
+                    break;
+                case 3:
+                    internet.acessarInternet(scanner);
+                    break;
+                case 0:
+                    System.out.println("Desligando o iPhone... Até logo!");
+                    break;
+                default:
+                    System.out.println("Opção inválida. Tente novamente.");
+            }
+        } while (opcao != 0);
+
+        scanner.close();
+    }
+}
+
+// Classe para funcionalidades de música
+class Musica {
+    private List<String> playlist;
+
+    public Musica() {
+        playlist = new ArrayList<>();
+        playlist.add("Song 1 - Artist A");
+        playlist.add("Song 2 - Artist B");
+        playlist.add("Song 3 - Artist C");
+    }
+
+    public void tocarMusica(Scanner scanner) {
+        System.out.println("\n=== Playlist ===");
+        for (int i = 0; i < playlist.size(); i++) {
+            System.out.println((i + 1) + ". " + playlist.get(i));
+        }
+        System.out.print("Escolha a música para tocar (número): ");
+        int escolha = scanner.nextInt();
+        scanner.nextLine();
+        if (escolha >= 1 && escolha <= playlist.size()) {
+            System.out.println("Tocando: " + playlist.get(escolha - 1));
+        } else {
+            System.out.println("Escolha inválida.");
+        }
+    }
+}
+
+// Classe para funcionalidades de chamadas
+class Chamadas {
+    public void fazerChamada(Scanner scanner) {
+        System.out.print("\nDigite o número para ligar: ");
+        String numero = scanner.nextLine();
+        System.out.println("Ligando para " + numero + "...");
+    }
+}
+
+// Classe para funcionalidades de internet
+class Internet {
+    public void acessarInternet(Scanner scanner) {
+        System.out.print("\nDigite a URL que deseja acessar: ");
+        String url = scanner.nextLine();
+        System.out.println("Acessando " + url + "...");
+    }
+}
+
+// Classe principal para rodar o programa
+public class Main {
+    public static void main(String[] args) {
+        iPhone meuIphone = new iPhone("14 Pro");
+        meuIphone.exibirMenu();
+    }
+}
